@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uvicorn main:app --host 0.0.0.0 --port 8000)",
+      "Bash(echo \"Backend PID: $!\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:8000/api/sprint/current)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('Backend ÇALIŞIYOR - Sprint:', d['sprint']['name'], '| Sağlık Skoru:', d['metrics']['health']['score']\\)\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('OK Sprint:', d['sprint']['name']\\)\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(echo \"Frontend PID: $!\")",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('Sprint:', d['sprint']['name'], '| Health:', d['metrics']['health']['score']\\)\")",
+      "Bash(pkill -f \"uvicorn\")",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(pkill -f \"node\")",
+      "PowerShell(Get-NetTCPConnection -LocalPort 3000,8000 -State Listen | Select-Object LocalPort, OwningProcess | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }; Write-Host \"Tum prosesler durduruldu\")",
+      "Bash(curl -s --max-time 2 http://localhost:3000)",
+      "Bash(curl -s --max-time 2 http://localhost:8000)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8000 -State Listen | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Stop-Process -Id $_ -Force }; Write-Host \"Backend durduruldu\")",
+      "PowerShell(netstat -ano)",
+      "PowerShell(taskkill /PID 17368 /F)",
+      "PowerShell(Get-Process -Id 17368 -ErrorAction SilentlyContinue)",
+      "PowerShell(wmic process where processid=17368 get name,processid,commandline 2>&1)",
+      "Bash(netstat -tlnp)"
+    ]
+  }
+}
